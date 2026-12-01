@@ -303,6 +303,12 @@ function metaSkills(){
   if(S.sel.t==='d'){if(!daily)return {v:null,h:'this month has ad leads by week only'};return {v:rows.filter(r=>r.a===S.sel.k).reduce((a,r)=>a+r.v,0),h:'Rootme Skills ad account'}}
   return {v:rows.filter(r=>wk(r.a)===S.sel.k).reduce((a,r)=>a+r.v,0),h:'Rootme Skills ad account'};
 }
+function metaEnglish(){
+  const mon=(META.months[S.month]||[]).filter(c=>c.acc==='Rootme English');
+  if(!mon.length)return {v:null,h:'no English ad data for this month'};
+  if(S.sel)return {v:null,h:'English ad leads are monthly only; pick the whole month'};
+  return {v:mon.reduce((a,c)=>a+Math.max(c.lead,c.conv),0),h:'English ad account, hiring ads left out'};
+}
 const leadLast=()=>{const M=minfo(S.month);return LEADS.asOf&&LEADS.asOf.slice(0,7)===S.month?Math.min(M.dim,+LEADS.asOf.slice(8)):M.dim};
 function qcount(rows){const o={t:0,won:0,good:0,bad:0,none:0};rows.forEach(r=>{o.t+=r[4];o[qof(r[2])]+=r[4]});return o}
 function qbar(c){return `<div class="qbar" role="img" aria-label="${Q.map(q=>q[1]+' '+pct(c[q[0]],c.t)).join(', ')}">${Q.map(q=>c[q[0]]?`<i style="flex:${c[q[0]]};background:${q[2]}">${c[q[0]]/c.t>=.09?pct(c[q[0]],c.t):''}</i>`:'').join('')}</div>`}
@@ -340,7 +346,7 @@ function draw(){
   $('g-keys').innerHTML=Q.map(q=>`<span><i class="dot" style="background:${q[2]}"></i>${q[1]}</span>`).join('');
   const mon=LEADS.cube.filter(r=>r[0].slice(0,7)===S.month),rows=mon.filter(r=>inSel(r[0])),f=(R,k)=>R.filter(r=>r[5]===k);
   $('body').innerHTML=section({id:'sk',name:'Rootme Skills',color:'var(--c-ve)',note:'Video Editing, AI Web Development, Contech, Graphic Design and the workshops.',meta:metaSkills(),m:f(rows,'SM'),o:f(rows,'SO'),courses:true})
-    +section({id:'en',name:'Rootme English',color:'var(--c-vew)',note:'English courses.',meta:{v:null,h:'English ad account not connected'},m:f(rows,'EM'),o:f(rows,'EO')});
+    +section({id:'en',name:'Rootme English',color:'var(--c-vew)',note:'English courses.',meta:metaEnglish(),m:f(rows,'EM'),o:f(rows,'EO')});
   trend('sk-trend',mon.filter(r=>r[5]==='SM'||r[5]==='SO'),'var(--c-ve)');trend('en-trend',mon.filter(r=>r[5]==='EM'||r[5]==='EO'),'var(--c-vew)');
   const fr=d=>d?dm(d)+' '+d.slice(0,4):'not loaded';$('fresh').textContent='Meta ads updated '+fr(asOf)+' · Metrix leads updated to '+fr(LEADS.asOf);
 }
