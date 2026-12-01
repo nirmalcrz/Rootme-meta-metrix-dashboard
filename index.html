@@ -348,7 +348,7 @@ const IC={money:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12
 const SECS=[
  {k:'SK',name:'Rootme Skills',color:'var(--c-ve)',meta:c=>c.acc==='Rootme Skills',m:r=>r[5]==='SM',o:r=>r[5]==='SO',note:'Rootme Skills ad account, with Metrix leads split into Meta and organic by your campaign and source lists.'},
  {k:'CT',name:'Rootme Contech',color:'var(--c-ct)',meta:c=>c.acc==='Rootme ConTech'||c.cat==='CT',m:r=>r[5]==='SM'&&r[1]==='CT',o:r=>r[5]==='SO'&&r[1]==='CT',note:'The Rootme ConTech ad account plus Contech campaigns now running in Rootme Skills, and Contech leads in Metrix. These are also counted inside Rootme Skills.'},
- {k:'EN',name:'Rootme English',color:'var(--c-vew)',meta:c=>c.acc==='Rootme English',m:r=>r[5]==='EM',o:r=>r[5]==='EO',noAds:true,note:'English leads in Metrix. The English ad account is not connected yet, so ad spend and ad leads are not shown.'}];
+ {k:'EN',name:'Rootme English',color:'var(--c-vew)',meta:c=>c.acc==='Rootme English',m:r=>r[5]==='EM',o:r=>r[5]==='EO',note:'The English ad account (Beroot International), with hiring campaigns left out, and English leads in Metrix.'}];
 const SEC=Object.fromEntries(SECS.map(s=>[s.k,s]));
 const MS={sec:'SK'};
 function metaRows(month,sec){return (META.months[month]||[]).filter(c=>sec==='ALL'||SEC[sec].meta(c)).map(c=>({...c,res:Math.max(c.lead,c.conv)}))}
@@ -359,7 +359,7 @@ function metaByCat(rows){const m={};rows.forEach(c=>{const o=m[c.cat]||(m[c.cat]
 function renderMeta(){
   seg($('m-acc'),SECS.map(s=>[s.k,s.name]).concat([['ALL','All']]),MS.sec,v=>{MS.sec=v;renderMeta()});
   const rows=metaRows(G.month,MS.sec),cats=metaByCat(rows);
-  const noAds=MS.sec==='EN';$('m-note').style.display=noAds?'':'none';$('m-note').textContent=noAds?'The Rootme English ad account is not connected to this dashboard yet, so there is no spend or ad data to show here. English leads from Metrix are in the Overview and Metrix sections.':'';
+  const noAds=!!(SEC[MS.sec]&&SEC[MS.sec].noAds);$('m-note').style.display=noAds?'':'none';$('m-note').textContent=noAds?'The Rootme English ad account is not connected to this dashboard yet, so there is no spend or ad data to show here. English leads from Metrix are in the Overview and Metrix sections.':'';
   document.querySelectorAll('#v-meta .adsonly').forEach(e=>e.style.display=noAds?'none':'');
   const am=adM(rows);
   $('m-tiles2').innerHTML=rows.length?blk('CTR (link)',p2(am.ctr),'link clicks ÷ impressions')+blk('CPM',r2(am.cpm),'cost per 1,000 impressions')+blk('CPC (link)',r2(am.cpc),'cost per link click')+blk('Frequency',f2(am.freq),'impressions ÷ reach, approximate')+blk('Hook rate',p1(am.hook),'3-second plays ÷ impressions')+blk('Hold rate',p1(am.hold),'ThruPlays ÷ 3-second plays'):'';
