@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rootme – Leads per Team Member</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f9fc;--card:#fff;--ink:#14161f;--mute:#6b7185;--line:#e8eaf2;--soft:#f1f3f8;
+--ok:#16a34a;--ok-bg:#dcfce7;--ok-ink:#166534;
+--low:#e11d48;--low-bg:#ffe4e6;--low-ink:#9f1239;
+--over:#d97706;--over-bg:#fef3c7;--over-ink:#92400e;
+--blue:#0d6efd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1017;--card:#171a24;--ink:#eef0f6;--mute:#9aa1b5;--line:#262a38;--soft:#1f2330;
+--ok-bg:rgba(22,163,74,.22);--ok-ink:#86efac;--low-bg:rgba(225,29,72,.22);--low-ink:#fda4af;--over-bg:rgba(217,119,6,.25);--over-ink:#fcd34d}}
+[data-theme=dark]{--bg:#0e1017;--card:#171a24;--ink:#eef0f6;--mute:#9aa1b5;--line:#262a38;--soft:#1f2330;
+--ok-bg:rgba(22,163,74,.22);--ok-ink:#86efac;--low-bg:rgba(225,29,72,.22);--low-ink:#fda4af;--over-bg:rgba(217,119,6,.25);--over-ink:#fcd34d}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+h1{font-size:22px;margin:0;font-weight:800}
+.sub{color:var(--mute);font-size:13px;margin-top:4px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.icon{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 11px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}
+.grp{display:flex;flex-direction:column;gap:4px}
+.grp>span{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding-left:4px}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--blue);color:#fff}
+select,input[type=date]{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--soft);border:0;border-radius:10px;padding:8px 10px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:0 4px 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.k .l{font-size:12px;color:var(--mute);font-weight:600}
+.k .v{font-size:24px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.k .s{font-size:11.5px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 0;overflow:hidden}
+.scroll{overflow:auto;max-height:72vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:11.5px;color:var(--mute);font-weight:700;background:var(--card);position:sticky;top:0;z-index:2}
+th.l,td.l{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+th.l{z-index:3}
+td.l b{font-weight:700}
+td.l small{display:block;color:var(--mute);font-size:11px;font-weight:500}
+tr:hover td{background:var(--soft)}
+tr:hover td.l{background:var(--soft)}
+.c{display:inline-block;min-width:34px;padding:4px 6px;border-radius:8px;font-weight:700}
+.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.low{background:var(--low-bg);color:var(--low-ink)}
+.over{background:var(--over-bg);color:var(--over-ink)}
+.zero{color:var(--mute);opacity:.55;font-weight:600}
+tfoot td{font-weight:800;background:var(--soft);position:sticky;bottom:0}
+tfoot td.l{background:var(--soft)}
+.meter{height:8px;border-radius:6px;background:var(--soft);overflow:hidden;min-width:120px;position:relative}
+.meter i{display:block;height:100%;border-radius:6px}
+.meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+footer{color:var(--mute);font-size:12px;margin-top:14px;line-height:1.6}
+th.sortable{cursor:pointer}
+th.sortable:hover{color:var(--ink)}
+@media (max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Leads per team member</h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="links">
+    <a class="icon" href="index.html">Overview</a>
+    <a class="icon" href="team-leads.html">Team leads</a>
+    <a class="icon" href="summary.html">Skills summary</a>
+    <button class="icon" id="theme" title="Light / dark">◐</button>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="grp"><span>View</span><div class="seg" id="v-view">
+    <button data-v="day">Day</button><button data-v="grid">Day by day</button><button data-v="month">Month</button></div></div>
+  <div class="grp"><span>Section</span><div class="seg" id="v-sec">
+    <button data-v="all">All</button><button data-v="S">Rootme Skills</button><button data-v="C">Rootme Contech</button><button data-v="E">Rootme English</button></div></div>
+  <div class="grp"><span>Source</span><div class="seg" id="v-src">
+    <button data-v="all">All</button><button data-v="M">Meta ads</button><button data-v="O">Organic</button></div></div>
+  <div class="grp"><span>Team</span><select id="v-team"></select></div>
+  <div class="grp" id="g-month"><span>Month</span><select id="v-month"></select></div>
+  <div class="grp" id="g-day"><span>Date</span><select id="v-day"></select></div>
+</div>
+
+<div class="legend">
+  <span><i style="background:var(--ok)"></i>On target: 7 leads a day</span>
+  <span><i style="background:var(--low)"></i>Below 7</span>
+  <span><i style="background:var(--over)"></i>Above 7 (overflow)</span>
+  <span id="legend-note"></span>
+</div>
+
+<div class="kpis" id="kpis"></div>
+<div class="card"><div class="scroll" id="out"></div></div>
+
+<footer id="foot"></footer>
+</div>
+
+<script src="people.js"></script>
+<script>
+const TARGET=7;
+const P=window.PEOPLE||{rows:[],asOf:''};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SECN={S:'Rootme Skills',C:'Rootme Contech',E:'Rootme English',X:'Not linked to a course'};
+let store={};try{store=JSON.parse(localStorage.getItem('rtm-members')||'{}')}catch(e){}
+const S=Object.assign({view:'day',sec:'all',src:'all',team:'all',month:null,day:null,sort:'name'},store);
+function save(){try{localStorage.setItem('rtm-members',JSON.stringify({view:S.view,sec:S.sec,src:S.src,team:S.team,sort:S.sort}))}catch(e){}}
+const $=id=>document.getElementById(id);
+const fmtD=d=>{const [y,m,dd]=d.split('-');return +dd+' '+MON[+m-1]};
+const fmtM=m=>{const [y,mm]=m.split('-');return MON[+mm-1]+' '+y};
+const cls=n=>n===TARGET?'ok':n<TARGET?'low':'over';
+
+// rows: [date, person, team, sec, src, n, won, good, bad]
+const ROWS=P.rows;
+const months=[...new Set(ROWS.map(r=>r[0].slice(0,7)))].sort();
+const teams=[...new Set(ROWS.map(r=>r[2]))].sort();
+if(!S.month||!months.includes(S.month))S.month=months[months.length-1];
+
+function filt(r){return (S.sec==='all'||r[3]===S.sec)&&(S.src==='all'||r[4]===S.src)&&(S.team==='all'||r[2]===S.team)}
+function daysOf(m){ // days in month that have data (up to asOf)
+  return [...new Set(ROWS.filter(r=>r[0].startsWith(m)).map(r=>r[0]))].sort();
+}
+function seg(id,key){
+  const el=$(id);el.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===S[key]);
+    b.onclick=()=>{S[key]=b.dataset.v;save();render()}});
+}
+function fillSelect(el,opts,val,lab){el.innerHTML=opts.map(o=>`<option value="${o}"${o===val?' selected':''}>${lab(o)}</option>`).join('')}
+
+function personTeam(rows){const t={};rows.forEach(r=>{t[r[1]]=t[r[1]]||{};t[r[1]][r[2]]=(t[r[1]][r[2]]||0)+r[5]});
+  const o={};for(const p in t)o[p]=Object.entries(t[p]).sort((a,b)=>b[1]-a[1])[0][0];return o}
+
+function kpi(l,v,s){return `<div class="k"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||''}</div></div>`}
+
+function sortPeople(list,val){
+  if(S.sort==='name')return list.sort((a,b)=>a.localeCompare(b));
+  return list.sort((a,b)=>(val(b)-val(a))||a.localeCompare(b));
+}
+function sortHead(label){return `<th class="l sortable" data-sort="name">${label}${S.sort==='name'?' ↑':''}</th>`}
+
+function render(){
+  seg('v-view','view');seg('v-sec','sec');seg('v-src','src');
+  fillSelect($('v-team'),['all',...teams],S.team,t=>t==='all'?'All teams':t);
+  $('v-team').onchange=e=>{S.team=e.target.value;save();render()};
+  fillSelect($('v-month'),months,S.month,fmtM);
+  $('v-month').onchange=e=>{S.month=e.target.value;S.day=null;render()};
+  const days=daysOf(S.month);
+  if(!S.day||!days.includes(S.day))S.day=days[days.length-1];
+  fillSelect($('v-day'),days.slice().reverse(),S.day,fmtD);
+  $('v-day').onchange=e=>{S.day=e.target.value;render()};
+  $('g-day').style.display=S.view==='day'?'':'none';
+  $('sub').textContent=`Metrix leads by assignee and the day the lead came in · target ${TARGET} a day each · data up to ${P.asOf?fmtD(P.asOf)+' '+P.asOf.slice(0,4):'—'}`;
+  const R=ROWS.filter(filt);
+  const pt=personTeam(R);
+  if(S.view==='day')renderDay(R,pt);else if(S.view==='grid')renderGrid(R,pt,days);else renderMonth(R,pt,days);
+  document.querySelectorAll('[data-sort]').forEach(th=>th.onclick=()=>{S.sort=S.sort===th.dataset.sort?'name':th.dataset.sort;save();render()});
+}
+
+function renderDay(R,pt){
+  const D=R.filter(r=>r[0]===S.day);const per={};
+  D.forEach(r=>{const o=per[r[1]]=per[r[1]]||{n:0,won:0,good:0,bad:0,m:0,o:0};o.n+=r[5];o.won+=r[6];o.good+=r[7];o.bad+=r[8];if(r[4]==='M')o.m+=r[5];else o.o+=r[5]});
+  const ppl=sortPeople(Object.keys(per),p=>per[p].n);
+  const tot=ppl.reduce((a,p)=>a+per[p].n,0);
+  const ok=ppl.filter(p=>per[p].n===TARGET).length,lo=ppl.filter(p=>per[p].n<TARGET).length,ov=ppl.filter(p=>per[p].n>TARGET).length;
+  $('kpis').innerHTML=kpi('Leads on '+fmtD(S.day),tot,ppl.length+' people got leads')+kpi('Average per person',ppl.length?(tot/ppl.length).toFixed(1):'–','target '+TARGET)
+   +kpi('On target',ok,'exactly '+TARGET)+kpi('Below target',lo,'fewer than '+TARGET)+kpi('Overflow',ov,'more than '+TARGET);
+  $('legend-note').textContent='Shows only people who got at least one lead that day.';
+  if(!ppl.length){$('out').innerHTML='<div class="empty">No leads for this filter on this day.</div>';return}
+  const mx=Math.max(TARGET*2,...ppl.map(p=>per[p].n));
+  $('out').innerHTML=`<table><thead><tr>${sortHead('Team member')}<th>Team</th><th class="sortable" data-sort="n">Leads${S.sort==='n'?' ↓':''}</th><th>vs ${TARGET}</th><th style="text-align:left">Load</th><th>Meta ads</th><th>Organic</th><th>Won</th><th>Good</th><th>Unfit/Lost</th></tr></thead><tbody>`+
+   ppl.map(p=>{const o=per[p],c=cls(o.n),diff=o.n-TARGET;return `<tr><td class="l"><b>${p}</b></td><td>${pt[p]}</td><td><span class="c ${c}">${o.n}</span></td><td class="${c==='ok'?'':''}">${diff===0?'✓':(diff>0?'+':'')+diff}</td>
+   <td style="text-align:left"><div class="meter"><i style="width:${Math.min(100,o.n/mx*100)}%;background:var(--${c==='ok'?'ok':c==='low'?'low':'over'})"></i><b style="left:${TARGET/mx*100}%"></b></div></td>
+   <td>${o.m}</td><td>${o.o}</td><td>${o.won||'–'}</td><td>${o.good||'–'}</td><td>${o.bad||'–'}</td></tr>`}).join('')+
+   `</tbody><tfoot><tr><td class="l">Total</td><td></td><td>${tot}</td><td></td><td></td><td>${ppl.reduce((a,p)=>a+per[p].m,0)}</td><td>${ppl.reduce((a,p)=>a+per[p].o,0)}</td><td>${ppl.reduce((a,p)=>a+per[p].won,0)}</td><td>${ppl.reduce((a,p)=>a+per[p].good,0)}</td><td>${ppl.reduce((a,p)=>a+per[p].bad,0)}</td></tr></tfoot></table>`;
+}
+
+function renderGrid(R,pt,days){
+  const M=R.filter(r=>r[0].startsWith(S.month));const per={};
+  M.forEach(r=>{per[r[1]]=per[r[1]]||{};per[r[1]][r[0]]=(per[r[1]][r[0]]||0)+r[5]});
+  const tot=p=>days.reduce((a,d)=>a+(per[p][d]||0),0);
+  const ppl=sortPeople(Object.keys(per),tot);
+  let ok=0,lo=0,ov=0;ppl.forEach(p=>days.forEach(d=>{const n=per[p][d]||0;if(n===TARGET)ok++;else if(n<TARGET)lo++;else ov++}));
+  const all=ppl.reduce((a,p)=>a+tot(p),0);
+  $('kpis').innerHTML=kpi('Leads in '+fmtM(S.month),all,days.length+' days with data')+kpi('People',ppl.length,'got leads this month')
+   +kpi('Days on target',ok,'person-days at exactly '+TARGET)+kpi('Days below',lo,'incl. days with 0')+kpi('Days over',ov,'more than '+TARGET);
+  $('legend-note').textContent='A 0 means no leads that day (leave, day off or not assigned).';
+  if(!ppl.length){$('out').innerHTML='<div class="empty">No leads for this filter in this month.</div>';return}
+  $('out').innerHTML=`<table><thead><tr>${sortHead('Team member')}${days.map(d=>`<th>${fmtD(d)}</th>`).join('')}<th class="sortable" data-sort="t">Total${S.sort==='t'?' ↓':''}</th><th>Avg/day</th></tr></thead><tbody>`+
+    ppl.map(p=>{const t=tot(p),avg=t/days.length,ac=cls(Math.round(avg));return `<tr><td class="l"><b>${p}</b><small>${pt[p]}</small></td>`+
+    days.map(d=>{const n=per[p][d]||0;return `<td>${n?`<span class="c ${cls(n)}">${n}</span>`:`<span class="c low zero">0</span>`}</td>`}).join('')+
+    `<td><b>${t}</b></td><td><span class="c ${ac}">${avg.toFixed(1)}</span></td></tr>`}).join('')+
+    `</tbody><tfoot><tr><td class="l">Total</td>${days.map(d=>`<td>${ppl.reduce((a,p)=>a+(per[p][d]||0),0)}</td>`).join('')}<td>${all}</td><td></td></tr></tfoot></table>`;
+}
+
+function renderMonth(R,pt,days){
+  // per person, per month columns + detail for selected month
+  const per={};R.forEach(r=>{const m=r[0].slice(0,7);const o=per[r[1]]=per[r[1]]||{};const x=o[m]=o[m]||{n:0,won:0,good:0,bad:0,d:{}};x.n+=r[5];x.won+=r[6];x.good+=r[7];x.bad+=r[8];x.d[r[0]]=(x.d[r[0]]||0)+r[5]});
+  const nd=days.length,tgt=TARGET*nd;
+  const cur=p=>(per[p][S.month]||{n:0}).n;
+  const ppl=sortPeople(Object.keys(per).filter(p=>per[p][S.month]),cur);
+  const all=ppl.reduce((a,p)=>a+cur(p),0);
+  const avgAll=ppl.length?all/ppl.length/nd:0;
+  const st=p=>{const x=per[p][S.month];let ok=0,lo=0,ov=0;days.forEach(d=>{const n=x.d[d]||0;if(n===TARGET)ok++;else if(n<TARGET)lo++;else ov++});return {ok,lo,ov}};
+  const under=ppl.filter(p=>Math.round(cur(p)/nd)<TARGET).length,over=ppl.filter(p=>Math.round(cur(p)/nd)>TARGET).length;
+  $('kpis').innerHTML=kpi('Leads in '+fmtM(S.month),all,nd+' days with data')+kpi('Target per person',tgt,TARGET+' × '+nd+' days')
+   +kpi('Average per person per day',avgAll.toFixed(1),'across '+ppl.length+' people')+kpi('Below target',under,'people averaging under '+TARGET)+kpi('Overflow',over,'people averaging over '+TARGET);
+  $('legend-note').textContent='Month colour uses the average per day (rounded): 7 is on target.';
+  if(!ppl.length){$('out').innerHTML='<div class="empty">No leads for this filter in this month.</div>';return}
+  const otherM=months.filter(m=>m!==S.month);
+  $('out').innerHTML=`<table><thead><tr>${sortHead('Team member')}<th>Team</th><th class="sortable" data-sort="t">Leads${S.sort==='t'?' ↓':''}</th><th>Target</th><th>Difference</th><th>Avg/day</th><th>Days on 7</th><th>Days below</th><th>Days over</th><th>Won</th><th>Good</th><th>Unfit/Lost</th>${otherM.map(m=>`<th>${fmtM(m)}</th>`).join('')}</tr></thead><tbody>`+
+   ppl.map(p=>{const x=per[p][S.month],avg=x.n/nd,c=cls(Math.round(avg)),s=st(p),df=x.n-tgt;return `<tr><td class="l"><b>${p}</b></td><td>${pt[p]}</td><td><b>${x.n}</b></td><td>${tgt}</td><td>${df>0?'+':''}${df}</td><td><span class="c ${c}">${avg.toFixed(1)}</span></td>
+   <td><span class="c ok">${s.ok}</span></td><td><span class="c low">${s.lo}</span></td><td><span class="c over">${s.ov}</span></td><td>${x.won||'–'}</td><td>${x.good||'–'}</td><td>${x.bad||'–'}</td>${otherM.map(m=>`<td>${per[p][m]?per[p][m].n:'–'}</td>`).join('')}</tr>`}).join('')+
+   `</tbody><tfoot><tr><td class="l">Total</td><td></td><td>${all}</td><td>${tgt*ppl.length}</td><td></td><td></td><td></td><td></td><td></td><td>${ppl.reduce((a,p)=>a+per[p][S.month].won,0)}</td><td>${ppl.reduce((a,p)=>a+per[p][S.month].good,0)}</td><td>${ppl.reduce((a,p)=>a+per[p][S.month].bad,0)}</td>${otherM.map(m=>`<td></td>`).join('')}</tr></tfoot></table>`;
+}
+
+$('foot').innerHTML=`Counts every Metrix lead by its assignee and the date the lead was created. Sections: <b>Rootme Skills</b> = video editing, workshops, AI web and graphic design; <b>Rootme Contech</b> = Contech campaigns; <b>Rootme English</b> = English campaigns. Leads with no campaign and no course are counted under All only. Meta ads includes Snapchat and other paid lead forms; organic is everything else (Instagram bio, website, referral, walk-in, calls). Good = Hot, Warm, Office Visit, Slot Booked. ${P.note||''}`;
+$('theme').onclick=()=>{const r=document.documentElement;const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark'};
+render();
+</script>
+</body>
+</html>
